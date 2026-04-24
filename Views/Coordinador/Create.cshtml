@@ -1,0 +1,23 @@
+@model PortalAcademico.Models.Curso
+
+<h2>Crear Curso</h2>
+
+<form method="post">
+    <input name="Codigo" placeholder="Código" class="form-control mb-2" />
+    <input name="Nombre" placeholder="Nombre" class="form-control mb-2" />
+
+    <input name="Creditos" type="number" placeholder="Créditos" class="form-control mb-2" />
+    <input name="CupoMaximo" type="number" placeholder="Cupo" class="form-control mb-2" />
+
+    <div class="form-group">
+    <label asp-for="HorarioInicio"></label>
+    <input asp-for="HorarioInicio" type="datetime-local" class="form-control" />
+</div>
+
+<div class="form-group">
+    <label asp-for="HorarioFin"></label>
+    <input asp-for="HorarioFin" type="datetime-local" class="form-control" />
+</div>
+
+    <button class="btn btn-success">Guardar</button>
+</form>

@@ -1,0 +1,25 @@
+@model List<PortalAcademico.Models.Curso>
+
+<h2>Panel Coordinador</h2>
+
+<a class="btn btn-primary mb-3" href="/Coordinador/Create">
+    Crear Curso
+</a>
+
+<table class="table">
+    <tr>
+        <th>Nombre</th>
+        <th>Acciones</th>
+    </tr>
+
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.Nombre</td>
+            <td>
+                <a class="btn btn-warning" href="/Coordinador/Edit/@c.Id">Editar</a>
+                <a class="btn btn-danger" href="/Coordinador/Delete/@c.Id">Desactivar</a>
+            </td>
+        </tr>
+    }
+</table>

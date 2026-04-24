@@ -1,0 +1,25 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="text-center mt-5">
+
+    <h1 class="text-danger">Ocurrió un error</h1>
+    <h4 class="text-muted">Algo salió mal al procesar tu solicitud.</h4>
+
+    <hr />
+
+    @if (Model.ShowRequestId)
+    {
+        <p>
+            <strong>ID de solicitud:</strong>
+            <code>@Model.RequestId</code>
+        </p>
+    }
+
+    <a href="/" class="btn btn-primary mt-3">
+        Volver al inicio
+    </a>
+
+</div>

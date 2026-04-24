@@ -1,0 +1,23 @@
+@model List<PortalAcademico.Models.Curso>
+
+<h2>Catálogo de Cursos</h2>
+
+<form method="get">
+    <input name="nombre" placeholder="Buscar por nombre" class="form-control mb-2" />
+    <button class="btn btn-primary">Filtrar</button>
+</form>
+
+<hr />
+
+@foreach (var curso in Model)
+{
+    <div class="card mb-3 p-3">
+        <h4>@curso.Nombre</h4>
+        <p><strong>Código:</strong> @curso.Codigo</p>
+        <p><strong>Créditos:</strong> @curso.Creditos</p>
+
+        <a class="btn btn-info" href="/Cursos/Details/@curso.Id">
+            Ver detalle
+        </a>
+    </div>
+}

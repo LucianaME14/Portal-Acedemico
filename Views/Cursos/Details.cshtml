@@ -1,0 +1,33 @@
+@model PortalAcademico.Models.Curso
+
+<h2>@Model.Nombre</h2>
+
+<p><strong>Código:</strong> @Model.Codigo</p>
+<p><strong>Créditos:</strong> @Model.Creditos</p>
+<p><strong>Cupo:</strong> @Model.CupoMaximo</p>
+<p><strong>Horario:</strong> @Model.HorarioInicio - @Model.HorarioFin</p>
+
+<hr />
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (TempData["Ok"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Ok"]
+    </div>
+}
+
+<form method="post" action="/Matriculas/Inscribirse">
+    <input type="hidden" name="cursoId" value="@Model.Id" />
+    <button class="btn btn-success">Inscribirse</button>
+</form>
+
+<br />
+
+<a class="btn btn-secondary" href="/Cursos">Volver</a>
